@@ -84,7 +84,7 @@ def apply_filters(queryset, params):
 
 
 def can_modify(user, ticket, action):
-    return ticket.created_by_id == user.id or user.has_perm(f"ticktes.{action}_ticket")
+    return ticket.created_by_id == user.id or user.has_perm(f"tickets.{action}_ticket")
 
 def tickets_list(request):
 
@@ -171,9 +171,9 @@ def tickets(request):
     
 @require_http_methods(["GET", "PUT", "PATCH", "DELETE"])
 @login_required_json
-def ticket_detail(request, book_id):
+def ticket_detail(request, pk):
     try:
-        ticket = Ticket.objects.select_related("created_by", "assigned_to").get(pk=book_id)
+        ticket = Ticket.objects.select_related("created_by", "assigned_to").get(pk=pk)
     except Ticket.DoesNotExist:
         return JsonResponse({"error": "Ticket not found"}, status=404)
     
