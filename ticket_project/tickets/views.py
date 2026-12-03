@@ -1,5 +1,3 @@
-from django.db import IntegrityError
-from django.shortcuts import render
 from django.urls import reverse
 from .models import Ticket
 from .forms import TicketForm
