@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{% if ticket %}Edit ticket #{{ ticket.pk }}{% else %}New ticket{% endif %}{% endblock %}
+
+{% block content %}
+<div class="narrow wide">
+  <h1>{% if ticket %}Edit ticket #{{ ticket.pk }}{% else %}New ticket{% endif %}</h1>
+  <form method="post" class="panel" novalidate>
+    {% csrf_token %}
+    {% include "_form_errors.html" %}
+    {% for field in form %}{% include "_field.html" %}{% endfor %}
+    <div class="actions">
+      <button class="btn" type="submit">{% if ticket %}Save changes{% else %}Create ticket{% endif %}</button>
+      <a class="btn secondary" href="{% if ticket %}{% url 'tickets:ticket-detail' ticket.pk %}{% else %}{% url 'tickets:ticket-list' %}{% endif %}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

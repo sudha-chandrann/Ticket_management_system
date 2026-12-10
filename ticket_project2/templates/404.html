@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Page not found{% endblock %}
+{% block content %}
+<div class="panel narrow">
+  <h1>Page not found</h1>
+  <p>This page doesn't exist. If it was a ticket, it may have been deleted.</p>
+  <a class="btn" href="{% url 'tickets:ticket-list' %}">Back to tickets</a>
+</div>
+{% endblock %}

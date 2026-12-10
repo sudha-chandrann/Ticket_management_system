@@ -1,0 +1,46 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Tickets{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="container">
+      <a class="brand" href="{% url 'tickets:ticket-list' %}">Tickets</a>
+      <nav class="nav" aria-label="Main">
+        {% if user.is_authenticated %}
+          <a href="{% url 'tickets:ticket-list' %}">All tickets</a>
+          <a href="{% url 'tickets:ticket-create' %}">New ticket</a>
+        {% endif %}
+      </nav>
+      <div class="account">
+        {% if user.is_authenticated %}
+          <a href="{% url 'accounts:me' %}">{{ user.username }}</a>
+          <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="linklike">Log out</button>
+          </form>
+        {% else %}
+          <a href="{% url 'accounts:login' %}">Log in</a>
+          <a href="{% url 'accounts:register' %}">Register</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+          <li class="msg {{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

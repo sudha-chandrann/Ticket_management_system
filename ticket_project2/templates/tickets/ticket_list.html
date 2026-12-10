@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Tickets{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>Tickets</h1>
+  <a class="btn" href="{% url 'tickets:ticket-create' %}">New ticket</a>
+</div>
+
+<form method="get" class="panel filters">
+  <div class="field search">
+    <label for="f-search">Search</label>
+    <input id="f-search" type="search" name="search" value="{{ filters.search }}" placeholder="Title, description or author">
+  </div>
+  <div class="field">
+    <label for="f-status">Status</label>
+    <select id="f-status" name="status">
+      <option value="">Any status</option>
+      {% for value, label in status_choices %}
+        <option value="{{ value }}"{% if filters.status == value %} selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label for="f-priority">Priority</label>
+    <select id="f-priority" name="priority">
+      <option value="">Any priority</option>
+      {% for value, label in priority_choices %}
+        <option value="{{ value }}"{% if filters.priority == value %} selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label for="f-assigned">Assigned to</label>
+    <select id="f-assigned" name="assigned_to">
+      <option value="">Anyone</option>
+      {% for person in assignees %}
+        <option value="{{ person.id }}"{% if filters.assigned_to == person.id|stringformat:"s" %} selected{% endif %}>{{ person.username }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label for="f-ordering">Sort by</label>
+    <select id="f-ordering" name="ordering">
+      {% for value, label in ordering_choices %}
+        <option value="{{ value }}"{% if ordering == value %} selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="actions">
+    <button class="btn" type="submit">Apply filters</button>
+    {% if has_filters %}<a class="btn secondary" href="{% url 'tickets:ticket-list' %}">Clear filters</a>{% endif %}
+  </div>
+</form>
+
+<p class="count">{{ paginator.count }} ticket{{ paginator.count|pluralize }}</p>
+
+<div class="panel flush">
+  {% if tickets %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Ticket</th>
+            <th scope="col">Status</th>
+            <th scope="col">Priority</th>
+            <th scope="col">Assigned to</th>
+            <th scope="col">Updated</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for ticket in tickets %}
+            <tr class="p-{{ ticket.priority }}">
+              <td>
+                <span class="tid">#{{ ticket.pk }}</span>
+                <a href="{% url 'tickets:ticket-detail' ticket.pk %}">{{ ticket.title }}</a>
+                <div class="sub">by {{ ticket.created_by.username }}</div>
+              </td>
+              <td><span class="badge s-{{ ticket.status }}">{{ ticket.get_status_display }}</span></td>
+              <td>{{ ticket.get_priority_display }}</td>
+              <td>{{ ticket.assigned_to.username|default:"Unassigned" }}</td>
+              <td>{{ ticket.updated_at|timesince }} ago</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty">
+      <p>{% if has_filters %}No tickets match these filters.{% else %}There are no tickets yet.{% endif %}</p>
+      {% if has_filters %}
+        <a href="{% url 'tickets:ticket-list' %}">Clear filters</a>
+      {% else %}
+        <a href="{% url 'tickets:ticket-create' %}">Create the first ticket</a>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+
+{% if is_paginated %}
+  <nav class="pager" aria-label="Pagination">
+    {% if page_obj.has_previous %}
+      <a href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">Previous</a>
+    {% else %}<span></span>{% endif %}
+    <span>Page {{ page_obj.number }} of {{ paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+      <a href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Next</a>
+    {% else %}<span></span>{% endif %}
+  </nav>
+{% endif %}
+{% endblock %}

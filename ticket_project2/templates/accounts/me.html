@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Your account{% endblock %}
+
+{% block content %}
+<div class="narrow">
+  <h1>Your account</h1>
+  <div class="panel">
+    <dl class="meta">
+      <dt>Username</dt>
+      <dd>{{ user.username }}</dd>
+      <dt>Email</dt>
+      <dd>{{ user.email|default:"Not set" }}</dd>
+      <dt>Member since</dt>
+      <dd>{{ user.date_joined|date:"j M Y" }}</dd>
+      <dt>Tickets created</dt>
+      <dd>{{ user.created_tickets.count }}</dd>
+      <dt>Assigned to you</dt>
+      <dd><a href="{% url 'tickets:ticket-list' %}?assigned_to={{ user.id }}">{{ user.assigned_tickets.count }}</a></dd>
+    </dl>
+  </div>
+</div>
+{% endblock %}

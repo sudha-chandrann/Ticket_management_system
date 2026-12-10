@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+
+{% block content %}
+<div class="narrow">
+  <h1>Create account</h1>
+  <form method="post" class="panel" novalidate>
+    {% csrf_token %}
+    {% include "_form_errors.html" %}
+    {% for field in form %}{% include "_field.html" %}{% endfor %}
+    <div class="actions">
+      <button class="btn" type="submit">Create account</button>
+    </div>
+  </form>
+  <p class="aside">Already registered? <a href="{% url 'accounts:login' %}">Log in</a>.</p>
+</div>
+{% endblock %}

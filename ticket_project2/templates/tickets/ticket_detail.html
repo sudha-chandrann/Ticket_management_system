@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Ticket #{{ ticket.pk }}{% endblock %}
+
+{% block content %}
+<p class="crumb"><a href="{% url 'tickets:ticket-list' %}">All tickets</a></p>
+
+<div class="page-head">
+  <h1><span class="tid">#{{ ticket.pk }}</span> {{ ticket.title }}</h1>
+  <div class="actions">
+    {% if can_edit %}<a class="btn" href="{% url 'tickets:ticket-update' ticket.pk %}">Edit ticket</a>{% endif %}
+    {% if can_delete %}<a class="btn danger" href="{% url 'tickets:ticket-delete' ticket.pk %}">Delete ticket</a>{% endif %}
+  </div>
+</div>
+
+<div class="panel p-{{ ticket.priority }} stripe">
+  <dl class="meta">
+    <dt>Status</dt>
+    <dd><span class="badge s-{{ ticket.status }}">{{ ticket.get_status_display }}</span></dd>
+    <dt>Priority</dt>
+    <dd>{{ ticket.get_priority_display }}</dd>
+    <dt>Created by</dt>
+    <dd>{{ ticket.created_by.username }}</dd>
+    <dt>Assigned to</dt>
+    <dd>{{ ticket.assigned_to.username|default:"Unassigned" }}</dd>
+    <dt>Created</dt>
+    <dd>{{ ticket.created_at|date:"j M Y, H:i" }}</dd>
+    <dt>Last updated</dt>
+    <dd>{{ ticket.updated_at|date:"j M Y, H:i" }}</dd>
+  </dl>
+
+  <h2>Description</h2>
+  <div class="prose">
+    {% if ticket.description %}{{ ticket.description|linebreaks }}{% else %}<p class="muted">No description provided.</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

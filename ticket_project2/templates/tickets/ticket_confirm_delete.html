@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Delete ticket #{{ ticket.pk }}{% endblock %}
+
+{% block content %}
+<div class="narrow">
+  <h1>Delete ticket #{{ ticket.pk }}?</h1>
+  <form method="post" class="panel">
+    {% csrf_token %}
+    <p>"{{ ticket.title }}" will be permanently deleted. This can't be undone.</p>
+    <div class="actions">
+      <button class="btn danger" type="submit">Delete ticket</button>
+      <a class="btn secondary" href="{% url 'tickets:ticket-detail' ticket.pk %}">Keep ticket</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
